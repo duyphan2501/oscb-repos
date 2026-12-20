@@ -28,12 +28,6 @@ Run directly with Python:
 python main.py
 ```
 
-Test asking a question via CLI:
-
-```bash
-python ask.py "How do I add a YouTube video?"
-```
-
 Or run with Docker (builds once, runs once, then exits):
 
 ```bash
@@ -43,6 +37,12 @@ docker run --rm \
   -e FILE_SEARCH_STORE_NAME=fileSearchStores/xxxx \
   -e MAX_ARTICLES=30 \
   renew-docs-ob
+```
+
+Test asking a question via CLI:
+
+```bash
+python ask.py "How do I add a YouTube video?"
 ```
 
 ## Chunking strategy
@@ -59,12 +59,13 @@ Because the Gemini API does not expose the exact chunk count created during inde
 
 ## Daily job logs
 
-The job runs automatically once a day on Railway (Cron Job service).
-Railway does not provide a public, no-login link to view logs, so only the last run's result is included as a screenshot artefact:
+The Dockerized sync job runs daily via GitHub Actions (`.github/workflows/daily-sync.yml`, scheduled at `14:44 UTC`).
+Public job run log: [Latest GitHub Actions Run](https://github.com/duyphan2501/oscb-repos/actions/runs/50618428408/job/156190375459)
+
 ![Last Run Artefact](./assets/LastRunArtefact.PNG)
 
 ## Screenshot
 
-Assistant answering the sample question **"How do I add a YouTube video?"** with "Article URL:" citations:
+Google AI Studio's chat playground does not provide a UI picker to attach API-created `fileSearchStores/...`, so sanity-check queries are run via `ask.py` (CLI) directly against the Gemini `FileSearch` tool using the verbatim required system prompt:
 
 ![Sample answer](./assets/SampleQuestionAnswering.PNG)
